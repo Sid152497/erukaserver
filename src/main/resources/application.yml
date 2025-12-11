@@ -1,0 +1,32 @@
+#############################################
+#   EUREKA SERVER CONFIGURATION
+#   Purpose: Service registry for discovery
+#############################################
+
+server:
+  port: 8761
+
+spring:
+  application:
+    name: EurekaServer
+
+logging:
+  level:
+    root: INFO
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+
+eureka:
+  instance:
+    hostname: localhost              # Always use localhost for server
+    prefer-ip-address: false         # Server MUST use hostname instead of IP
+
+  client:
+    register-with-eureka: false      # Server does NOT register to itself
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+  server:
+    enable-self-preservation: false  # Avoid stale node retention in dev
+    eviction-interval-timer-in-ms: 5000
